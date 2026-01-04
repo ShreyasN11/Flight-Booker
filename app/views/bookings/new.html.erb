@@ -1,0 +1,102 @@
+<div class="bg-gray-50 min-h-screen py-12 px-4">
+  <div class="max-w-3xl mx-auto">
+    
+    <%# Progress Stepper (Optional but Professional) %>
+    <div class="flex items-center justify-center mb-10">
+      <div class="flex items-center text-blue-600">
+        <span class="w-8 h-8 flex items-center justify-center border-2 border-blue-600 rounded-full font-bold text-sm">1</span>
+        <span class="ml-2 text-sm font-semibold">Select Flight</span>
+      </div>
+      <div class="w-12 h-px bg-blue-600 mx-4"></div>
+      <div class="flex items-center text-blue-600">
+        <span class="w-8 h-8 flex items-center justify-center bg-blue-600 text-white rounded-full font-bold text-sm">2</span>
+        <span class="ml-2 text-sm font-semibold">Seat & Details</span>
+      </div>
+      <div class="w-12 h-px bg-gray-200 mx-4"></div>
+      <div class="flex items-center text-gray-400">
+        <span class="w-8 h-8 flex items-center justify-center border-2 border-gray-200 rounded-full font-bold text-sm">3</span>
+        <span class="ml-2 text-sm font-semibold">Payment</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <%# Left Column: Flight Summary %>
+      <div class="md:col-span-1">
+        <h2 class="text-lg font-bold text-gray-900 mb-4">Flight Summary</h2>
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Flight <%= @flight.flight_number %></span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </div>
+          
+          <div class="space-y-4">
+            <div>
+              <p class="text-[10px] text-gray-400 font-bold uppercase">From</p>
+              <p class="text-sm font-bold text-gray-900"><%= @flight.origin %></p>
+            </div>
+            <div class="h-px bg-gray-100 w-full"></div>
+            <div>
+              <p class="text-[10px] text-gray-400 font-bold uppercase">To</p>
+              <p class="text-sm font-bold text-gray-900"><%= @flight.destination %></p>
+            </div>
+          </div>
+          
+          <div class="mt-6 pt-4 border-t border-gray-100">
+            <p class="text-xs text-gray-500">Departure: <span class="text-gray-900 font-medium"><%= @flight.departure_time.strftime("%b %d, %H:%M") %></span></p>
+          </div>
+        </div>
+      </div>
+
+      <%# Right Column: Booking Form %>
+      <div class="md:col-span-2">
+        <h2 class="text-lg font-bold text-gray-900 mb-4">Passenger Details</h2>
+        <div class="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
+          <%= form_with model: @booking, class: "space-y-6" do |f| %>
+            <%= f.hidden_field :flight_id, value: @flight.id %>
+
+            <% if @booking.errors.any? %>
+              <div class="bg-red-50 text-red-700 p-4 rounded-xl text-sm border border-red-100">
+                <%= pluralize(@booking.errors.count, "error") %> prevented booking:
+                <ul class="list-disc ml-5 mt-1">
+                  <% @booking.errors.full_messages.each do |msg| %>
+                    <li><%= msg %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Passenger Name</label>
+              <input type="text" value="<%= current_user.email %>" disabled class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-500 cursor-not-allowed">
+            </div>
+
+            <div>
+              <%= f.label :seat_number, "Choose your Seat", class: "block text-sm font-medium text-gray-700 mb-1" %>
+              <div class="relative">
+                <%= f.text_field :seat_number, 
+                    placeholder: "e.g. 14C", 
+                    class: "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" %>
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+              </div>
+              <p class="mt-2 text-[11px] text-gray-400 italic">Preferred seats are subject to availability.</p>
+            </div>
+
+            <div class="pt-4 border-t border-gray-50">
+              <%= f.submit "Confirm Booking", 
+                  class: "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/20 transition duration-200 cursor-pointer" %>
+              <%= link_to "Cancel", flights_path, class: "block text-center mt-4 text-sm text-gray-400 hover:text-gray-600 font-medium" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
