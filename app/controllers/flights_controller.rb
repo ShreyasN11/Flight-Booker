@@ -1,7 +1,7 @@
 class FlightsController < ApplicationController
   before_action :set_flight, only: %i[ show edit update destroy ]
   before_action :authenticate_user!
-  before_action :authorize_admin!, except: [:index, :show]
+  before_action :authorize_admin!, except: [ :index, :show ]
 
   # GET /flights or /flights.json
   def index
@@ -91,5 +91,4 @@ class FlightsController < ApplicationController
     def authorize_admin!
       redirect_to root_path, alert: "Access denied" unless current_user.admin?
     end
-  
 end

@@ -1,6 +1,6 @@
 class BookingsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_booking, only: [:show, :destroy]
+  before_action :set_booking, only: [ :show, :destroy ]
 
 
   # GET /bookings or /bookings.json
@@ -10,7 +10,7 @@ class BookingsController < ApplicationController
     # Search Logic: Filter by flight number or seat number
     if params[:query].present?
       @bookings = @bookings.joins(:flight).where(
-        "flights.flight_number LIKE ? OR seat_number LIKE ?", 
+        "flights.flight_number LIKE ? OR seat_number LIKE ?",
         "%#{params[:query]}%", "%#{params[:query]}%"
       )
     end

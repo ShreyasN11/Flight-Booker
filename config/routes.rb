@@ -1,15 +1,14 @@
 Rails.application.routes.draw do
-
   devise_for :users
 
-  resources :users, only: [:index, :show, :edit, :update]
+  resources :users, only: [ :index, :show, :edit, :update ]
 
   resources :flights do
-    resources :bookings, only: [:new, :create,]
+    resources :bookings, only: [ :new, :create ]
   end
 
-  resources :bookings, only: [:index, :show, :destroy, :create,]
-  
+  resources :bookings, only: [ :index, :show, :destroy, :create ]
+
   root "flights#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
